@@ -1,0 +1,39 @@
+@startuml
+
+interface Observador {
+    +actualizar(mensaje : String)
+}
+
+class Usuario {
+    -nombre : String
+    +Usuario(nombre : String)
+    +actualizar(mensaje : String)
+}
+
+class Estadisticas {
+    +actualizar(mensaje : String)
+}
+
+class Partido {
+    -equipoLocal : String
+    -equipoVisitante : String
+    -golesLocal : int
+    -golesVisitante : int
+    -observadores : ArrayList<Observador>
+    +Partido(equipoLocal : String, equipoVisitante : String)
+    +suscribir(observador : Observador)
+    +eliminar(observador : Observador)
+    +notificar(mensaje : String)
+    +iniciarPartido()
+    +descanso()
+    +segundaParte()
+    +golLocal()
+    +golVisitante()
+    +finalizar()
+}
+
+Observador <|.. Usuario
+Observador <|.. Estadisticas
+Partido --> Observador
+
+@enduml
